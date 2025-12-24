@@ -1,0 +1,16 @@
+CXX = g++
+CXXFLAGS = -Wall -Wextra -std=c++17
+
+TARGET = main_stats
+
+SRC = main_stats.cpp DynamicArray.cpp DynamicArrayStats.cpp
+HEADERS = DynamicArray.h DynamicArrayStats.h
+
+$(TARGET): $(SRC) $(HEADERS)
+	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)
+
+run: $(TARGET)
+	./$(TARGET)
+
+clean:
+	rm -f $(TARGET) *.o
